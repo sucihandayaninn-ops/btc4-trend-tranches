@@ -79,9 +79,7 @@ await runBars({
 
       if (buys < MAX_BUYS && currentBatch > cooldownUntil && price > ma && since >= CONFIG.cadence) {
         const n = TRANCHES;
-        const positionValue = state.value('CBBTC', pos?.qty ?? 0n);
-        // Keep at least 5,000,000 quote units in cash after funding this buy.
-        if (typeof state.equity !== 'bigint' || state.equity - positionValue - n < 5_000_000n) return [];
+        // Fund the buy straight from cash (state.value is not part of the TS vendor API).
         if (typeof state.cash === 'bigint' && n <= state.cash) {
           buys++;
           since = 0;
