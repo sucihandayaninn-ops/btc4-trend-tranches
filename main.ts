@@ -49,8 +49,6 @@ await runBars({
 
       const c = state.close('CBBTC');
       if (c === null || c === undefined) return [];
-      if (typeof c !== 'bigint') return [];
-
       closes.push(c);
       if (closes.length < CONFIG.minHistory) return [];
 
